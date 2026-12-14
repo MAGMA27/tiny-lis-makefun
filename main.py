@@ -1,10 +1,7 @@
 import os,bisect
-g=os.getenv
-i=g('MAKEFUN_INPUT_DIR','/input')
-o=g('MAKEFUN_OUTPUT_DIR','/output')
-f=os.listdir(i)[0]
-w=open(f'{o}/{f[:-2]}out','w')
-for l in[*open(f'{i}/{f}')][2::2]:
+f,=os.listdir('/input')
+w=open(f'/output/{f[:-2]}out','w')
+for l in[*open(f'/input/{f}')][2::2]:
  d=[]
  for x in map(int,l.split()):d[(j:=bisect.bisect_left(d,x)):j+1]=[x]
  print(len(d),file=w)
