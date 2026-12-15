@@ -1,7 +1,6 @@
-import os,bisect
-f,=os.listdir('/input')
-w=open('/output/'+f[:-2]+'out','w')
-for l in list(open('/input/'+f))[2::2]:
- d=[]
- for i in map(int,l.split()):d[bisect.bisect(d,i-1):bisect.bisect(d,i-1)+1]=[i]
- print(len(d),file=w)
+import os, bisect
+number, = os.listdir('/input')
+for line in list(open('/input/'+number))[2::2]:
+    rows = []
+    for numbers in map(int, line.split()): rows[bisect.bisect(rows, numbers - 1): bisect.bisect(rows, numbers - 1) + 1] = numbers,
+    print(len(rows), file=open('/output/'+number[:-2]+'out','a'))
